@@ -1,122 +1,72 @@
 # Mohamed Alaa — Personal Portfolio
 
-A static, responsive, dark-themed portfolio built with HTML5, CSS3, JavaScript (ES6+) and Bootstrap 5.
-No build step, no framework — open `index.html` and it runs.
+A static, bilingual (English / Arabic) portfolio with a cinematic dark theme, a light theme, and lots of motion.
+Plain HTML, CSS and JavaScript — no build step, no framework.
 
-## 1. Run locally
+**Highlights**
 
-Just open `index.html` in your browser. No install needed.
+- Preloader with a split-panel reveal, then a hero intro: a giant name behind a cut-out portrait, crossing ribbons and mouse parallax
+- A draggable ID badge on a physics lanyard in the About section (verlet rope — drag it, throw it)
+- "Mohamed's Assistant": a bilingual chat widget that answers questions about the work, opens case studies and collects project briefs (EmailJS or WhatsApp)
+- Starfield background with parallax and shooting stars, custom cursor, magnetic buttons
+- Smooth scrolling (Lenis) and scroll-driven animations (GSAP + ScrollTrigger)
+- 3D tech orbit for skills, stacked project cards with hover-to-scroll screenshots
+- Full-screen case studies that open from the click point
+- A dedicated Flutter / Dart section with the O GYM app screens
+- Arabic (RTL) / English switch, dark / light switch (View Transitions), contact form via EmailJS
 
-For the GitHub repositories section to load correctly from your local machine (some browsers block `fetch` on `file://` pages), it's best to serve it with a tiny local server:
+## Run locally
+
+Serve the folder with any static server (the GitHub section needs `http://`, not `file://`):
 
 ```bash
-# Python 3
 python -m http.server 8000
-
-# or Node (if you have npx)
-npx serve .
 ```
 
-Then visit `http://localhost:8000`.
+Then open `http://localhost:8000`.
 
-## 2. File structure
+## File structure
 
 ```
 portfolio/
-├── index.html
-├── css/
-│   ├── style.css
-│   ├── responsive.css
-│   └── animations.css
+├── index.html              ← all sections and markup
+├── css/style.css           ← design tokens, dark/light themes, RTL, responsive
 ├── js/
-│   ├── main.js
-│   ├── projects.js
-│   ├── github.js
-│   └── contact.js
+│   ├── i18n.js             ← every English + Arabic string (I18N object)
+│   ├── data.js             ← projects, skill orbit, skill groups
+│   ├── main.js             ← preloader, smooth scroll, animations, nav, theme, language
+│   ├── badge.js            ← the draggable lanyard badge
+│   ├── starfield.js        ← background canvas
+│   ├── skills.js           ← tech orbit + skill cards
+│   ├── projects.js         ← project cards + case-study modal
+│   ├── github.js           ← latest repos from the GitHub API
+│   ├── contact.js          ← form validation + EmailJS
+│   └── assistant.js        ← the chat assistant (answers, project brief flow)
 ├── assets/
-│   ├── images/
-│   ├── projects/
-│   ├── certificates/
-│   ├── icons/
-│   └── resume/
-├── resume/
-│   └── Mohamed-Alaa-CV.pdf   ← add your real CV here
-└── README.md
+│   ├── images/             ← profile photos (+ transparent cut-outs used in the hero, badge and footer)
+│   ├── projects/           ← screenshots (*-cover.jpg, *-full.jpg, ogym-*.jpg)
+│   └── certificates/
+└── resume/Mohamed-Alaa-CV.pdf
 ```
 
-## 3. Replace placeholders
+## Editing content
 
-Search the project for these and replace them with your real information:
+- **Text** (both languages): `js/i18n.js`. Keys are referenced in `index.html` via `data-i18n`, `data-i18n-html` and `data-i18n-attr`.
+- **Projects**: `js/data.js` → `PROJECTS`. Each project has `name`, `summary`, `features`, `role` and `tags` in `en` / `ar`, plus `stack`, `url`, `accent` and screenshots.
+  - Web projects use `image` (a full-page screenshot that scrolls on hover) and `cover`.
+  - Mobile projects use `type: "mobile"` and a `screens` array.
+- **Skills**: `ORBIT` (the three rings of icons) and `SKILL_GROUPS` (the cards) in `js/data.js`.
+- **Assistant**: answers live in `A` and keywords in `INTENTS` inside `js/assistant.js` (English + Egyptian Arabic). It is rule-based — no AI service and nothing is stored. Project briefs go out through the same EmailJS template as the contact form.
 
-| Placeholder | Where | Replace with |
-|---|---|---|
-| `[ADD YOUR EMAIL ADDRESS]` | Hero, Contact, Footer | Your real email |
-| `[ADD YOUR LINKEDIN URL]` | Hero, Contact, Footer | Your LinkedIn profile URL |
-| `[ADD YOUR PORTFOLIO URL]` | `<head>` meta tags, JSON-LD | The live URL once deployed |
-| `CERTIFICATE_NAME` / `ORGANIZATION` / `DATE` / `CERTIFICATE_FILE` | Certifications section | Your real certificate details, once earned |
-| `[ADD YOUR GITHUB REPO URL]` / `[ADD YOUR LIVE DEMO URL]` (inside `js/projects.js`, currently `null`) | Project data | Real repo/demo links — leave `null` to keep the button hidden |
+## Screenshots
 
-The GitHub username `mohamed-alaa3` is already wired into the navbar, hero, contact section, footer, and the live GitHub API call in `js/github.js`.
+`assets/projects/*-full.jpg` are full-page captures of each live site, 900 px wide. Some backends were offline or had no products when they were captured, so those pages were rendered with sample data purely for the screenshots — the live projects themselves were not changed.
 
-## 4. Add your CV
+## Libraries (CDN)
 
-Place your real CV file at:
+GSAP 3 + ScrollTrigger, Lenis, EmailJS, Bootstrap Icons, Devicon icons, Google Fonts (Bricolage Grotesque, Instrument Serif, Manrope, JetBrains Mono, Alexandria, IBM Plex Sans Arabic).
+If the animation libraries fail to load, the site falls back to a static, fully readable version.
 
-```
-resume/Mohamed-Alaa-CV.pdf
-```
+## Deploy
 
-The "Download CV" and "View CV" buttons already point to this path. Until a real file exists there, the links will 404 — add the PDF before publishing.
-
-## 5. Add project screenshots
-
-Drop images into `assets/projects/` and set the `image` field for each project in `js/projects.js`, e.g.:
-
-```js
-image: "assets/projects/dar-cover.jpg",
-```
-
-Leaving `image: null` shows a clean icon placeholder instead — never a fake photo.
-
-## 6. Add certificates
-
-When you have a real certificate file (PDF or image), place it in `assets/certificates/` and update the certificate card's `href` and text in `index.html` (search for `CERTIFICATE_FILE`).
-
-## 7. Deploy on GitHub Pages
-
-1. Push this folder to a GitHub repository (e.g. `portfolio`).
-2. In the repo, go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`.
-4. Save. Your site will be live at `https://mohamed-alaa3.github.io/portfolio/` within a few minutes.
-5. Update `[ADD YOUR PORTFOLIO URL]` in `index.html` with that address.
-
-## 8. Deploy on Vercel
-
-1. Push this folder to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com), click **New Project**, and import the repository.
-3. Framework preset: choose **Other** (it's a static site — no build command needed).
-4. Deploy. Vercel will give you a live URL.
-5. Update `[ADD YOUR PORTFOLIO URL]` in `index.html` with that address.
-
-## 9. Connect the contact form
-
-The form validates input on the client side but does not send anything yet. To make it functional, pick one:
-
-- **EmailJS** — add the EmailJS SDK script and call `emailjs.send(...)` inside `js/contact.js` where the current success toast fires.
-- **Formspree** — set the form's `action` to your Formspree endpoint and remove the `preventDefault()` for a plain POST, or keep it and send via `fetch`.
-- **Your own Node.js API** — replace the toast logic in `js/contact.js` with a `fetch()` call to your endpoint.
-
-## 10. Full placeholder checklist
-
-- [ ] `[ADD YOUR EMAIL ADDRESS]`
-- [ ] `[ADD YOUR LINKEDIN URL]`
-- [ ] `[ADD YOUR PORTFOLIO URL]`
-- [ ] `resume/Mohamed-Alaa-CV.pdf`
-- [ ] Certificate cards (`CERTIFICATE_NAME`, `ORGANIZATION`, `DATE`, `CERTIFICATE_FILE`) or remove the section until you have real ones
-- [ ] Project screenshots in `assets/projects/` (optional — icon placeholder shown otherwise)
-- [ ] Real GitHub/live-demo links per project in `js/projects.js` (optional — buttons stay hidden until set)
-- [ ] `assets/images/og-cover.jpg` for social share previews (optional)
-
-## Notes on authenticity
-
-Every section is written to reflect an IT student building real, practical projects — not invented job history, clients, or metrics. When you add real certificates, project links, or achievements, keep that same standard: specific and true, rather than impressive-sounding and vague.
+Any static host works (GitHub Pages, Vercel, Netlify). Upload the folder as is.

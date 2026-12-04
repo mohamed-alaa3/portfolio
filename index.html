@@ -1,649 +1,504 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohamed Alaa | IT Student & Full Stack Developer</title>
-<meta name="description" content="Portfolio of Mohamed Alaa, an Information Technology student and Full Stack Developer building practical web applications with Angular, Node.js, Express.js, and MongoDB.">
+<title>Mohamed Alaa — Full Stack & Flutter Developer</title>
+<meta name="description" content="Mohamed Alaa — Full Stack (MEAN) and Flutter developer from Egypt. Live web apps, e-commerce stores, REST APIs and cross-platform mobile apps.">
 <meta name="author" content="Mohamed Alaa">
+<meta name="theme-color" content="#07070a">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mohamed Alaa | IT Student & Full Stack Developer">
-<meta property="og:description" content="Portfolio of Mohamed Alaa, an Information Technology student building practical projects across full stack development, cloud, networking and cybersecurity.">
-<meta property="og:image" content="assets/images/og-cover.jpg">
-<meta property="og:url" content="[ADD YOUR PORTFOLIO URL]">
-
-<!-- Twitter Card -->
+<meta property="og:title" content="Mohamed Alaa — Full Stack & Flutter Developer">
+<meta property="og:description" content="Live web apps, e-commerce stores, REST APIs and Flutter mobile apps.">
+<meta property="og:image" content="assets/images/mohamed-portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mohamed Alaa | IT Student & Full Stack Developer">
-<meta name="twitter:description" content="IT student building practical full stack, cloud and cybersecurity projects.">
-<meta name="twitter:image" content="assets/images/og-cover.jpg">
 
-<link rel="canonical" href="[ADD YOUR PORTFOLIO URL]">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2307070a%22/><text x=%2232%22 y=%2243%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%2228%22 fill=%22%23ff4d2d%22 text-anchor=%22middle%22>MA</text></svg>">
 
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%2300d4ff%22>M</text></svg>">
+<!-- Set theme + language before paint (no flash) -->
+<script>
+  (function () {
+    try {
+      var th = localStorage.getItem("theme");
+      if (th) document.documentElement.setAttribute("data-theme", th);
+      var lg = localStorage.getItem("lang");
+      if (lg === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+    } catch (e) {}
+  })();
+</script>
 
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<!-- Bootstrap 5 -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
-<!-- Bootstrap Icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
-
-<!-- Styles -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/animations.css">
-<link rel="stylesheet" href="css/responsive.css">
 
-<!-- JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Mohamed Alaa",
-  "jobTitle": "IT Student & Full Stack Developer",
-  "url": "[ADD YOUR PORTFOLIO URL]",
-  "sameAs": ["https://github.com/mohamed-alaa3", "[ADD YOUR LINKEDIN URL]"],
-  "knowsAbout": ["Full Stack Development", "Angular", "Node.js", "MongoDB", "AWS", "Cloud Computing", "Networking", "Cybersecurity"]
+  "jobTitle": "Full Stack & Flutter Developer",
+  "address": { "@type": "PostalAddress", "addressLocality": "Qena", "addressCountry": "EG" },
+  "sameAs": ["https://github.com/mohamed-alaa3", "https://www.linkedin.com/in/mohamed-3laa/"],
+  "knowsAbout": ["Angular", "Node.js", "Express", "MongoDB", "Flutter", "Dart", "REST APIs", "E-commerce"]
 }
 </script>
 </head>
-<body>
+<body class="is-loading">
 
-<!-- Skip link -->
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Loading screen -->
-<div id="loader" aria-hidden="true">
-  <div class="loader-mark">
-    <span>M</span><span>A</span>
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pl-panel pl-panel--top"></div>
+  <div class="pl-panel pl-panel--bottom"></div>
+  <div class="pl-inner">
+    <div class="pl-name"><span>M</span><span>O</span><span>H</span><span>A</span><span>M</span><span>E</span><span>D</span><span class="pl-gap"></span><span>A</span><span>L</span><span>A</span><span>A</span><span class="pl-dot">.</span></div>
+    <div class="pl-row">
+      <span class="pl-tag" data-i18n="pl.tag">Full Stack & Flutter Developer</span>
+      <span class="pl-count"><span id="plCount">0</span>%</span>
+    </div>
+    <div class="pl-bar"><i id="plBar"></i></div>
   </div>
 </div>
 
-<!-- Scroll progress -->
-<div id="scroll-progress" role="presentation"><div id="scroll-progress-bar"></div></div>
+<!-- ============ AMBIENT LAYERS ============ -->
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg fixed-top" id="mainNav" aria-label="Primary">
-  <div class="container">
-    <a class="navbar-brand" href="#home">Mohamed Alaa<span class="brand-dot">.</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-      <i class="bi bi-list"></i>
-    </button>
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#journey">Experience</a></li>
-        <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-        <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
-        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        <li class="nav-item">
-          <a class="nav-link" href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener" aria-label="GitHub profile">
-            <i class="bi bi-github"></i>
-          </a>
-        </li>
-        <li class="nav-item">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
-            <i class="bi bi-moon-stars" id="themeIcon"></i>
-          </button>
-        </li>
-        <li class="nav-item ms-lg-2">
-          <a class="btn btn-cv" href="resume/CV Resume.pdf" download>Download CV</a>
-        </li>
-      </ul>
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#home" aria-label="Mohamed Alaa — home">
+    <span class="nav-logo-mark">MA</span><span class="nav-logo-dot"></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <span class="nav-pill" aria-hidden="true"></span>
+    <a href="#home" data-i18n="nav.home">Home</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#work" data-i18n="nav.work">Work</a>
+    <a href="#mobile" data-i18n="nav.mobile">Mobile</a>
+    <a href="#journey" data-i18n="nav.journey">Journey</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch language"><span data-i18n="nav.lang">ع</span></button>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars-fill" id="themeIcon"></i></button>
+    <a class="btn btn-primary btn-sm nav-hire magnetic" href="#contact"><span data-i18n="nav.hire">Hire me</span><i class="bi bi-arrow-up-right"></i></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <nav class="menu-links" aria-label="Mobile">
+    <a href="#home"><small>01</small><span data-i18n="nav.home">Home</span></a>
+    <a href="#about"><small>02</small><span data-i18n="nav.about">About</span></a>
+    <a href="#skills"><small>03</small><span data-i18n="nav.skills">Skills</span></a>
+    <a href="#work"><small>04</small><span data-i18n="nav.work">Work</span></a>
+    <a href="#mobile"><small>05</small><span data-i18n="nav.mobile">Mobile</span></a>
+    <a href="#journey"><small>06</small><span data-i18n="nav.journey">Journey</span></a>
+    <a href="#contact"><small>07</small><span data-i18n="nav.contact">Contact</span></a>
+  </nav>
+  <div class="menu-foot">
+    <a href="mailto:mohamed5336053@gmail.com">mohamed5336053@gmail.com</a>
+    <div class="socials">
+      <a href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://www.linkedin.com/in/mohamed-3laa/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://wa.me/201008150149" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
     </div>
   </div>
-</nav>
+</div>
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- ============ HERO ============ -->
   <section id="home" class="hero">
-    <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-6" data-reveal="fade-right">
-          <p class="hero-kicker">Hello, I'm</p>
-          <h1 class="hero-name">Mohamed Alaa</h1>
-          <p class="hero-role">IT Student &amp; Full Stack Developer</p>
-          <p class="hero-desc">
-            I'm an Information Technology student focused on Full Stack Web Development, with hands-on experience
-            building web applications using Angular, Node.js, Express.js, MongoDB, and REST APIs. I'm also developing
-            my knowledge in AWS, networking, cloud computing, cybersecurity, and technical support.
-          </p>
-          <p class="hero-desc-secondary">I learn by building practical projects and turning ideas into functional applications.</p>
+    <div class="hero-glow" aria-hidden="true"></div>
 
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary-cta">View My Projects</a>
-            <a href="resume/Mohamed-Alaa-CV.pdf" class="btn btn-outline-cta" download>Download CV</a>
-            <a href="#contact" class="btn btn-ghost-cta">Contact Me</a>
-          </div>
+    <h1 class="hero-giant" id="heroGiant">
+      <span class="sr-only"><span data-i18n="hero.first">Mohamed</span> <span data-i18n="hero.last">Alaa</span> — <span data-i18n="pl.tag">Full Stack &amp; Flutter Developer</span></span>
+      <span class="hg-line" aria-hidden="true"><span class="hg-word" data-i18n="hero.first">Mohamed</span></span>
+      <span class="hg-line" aria-hidden="true"><span class="hg-word" data-i18n="hero.last">Alaa</span></span>
+    </h1>
 
-          <div class="hero-socials">
+    <div class="hero-stage">
+      <div class="hero-person" id="heroPerson">
+        <img src="assets/images/mohamed-cutout.webp" alt="Mohamed Alaa" width="842" height="1178" fetchpriority="high" draggable="false">
+      </div>
+      <div class="hero-marquees" aria-hidden="true">
+        <div class="marquee marquee--ember"><div class="marquee-track" data-marquee>
+          <span>Angular</span><i>✦</i><span>Flutter</span><i>✦</i><span>Node.js</span><i>✦</i><span>Dart</span><i>✦</i><span>MongoDB</span><i>✦</i><span>Express</span><i>✦</i><span>TypeScript</span><i>✦</i><span>REST APIs</span><i>✦</i><span>GSAP</span><i>✦</i><span>Socket.IO</span><i>✦</i>
+        </div></div>
+        <div class="marquee marquee--dark"><div class="marquee-track marquee-track--reverse" data-marquee>
+          <span>Web Apps</span><i>●</i><span>Mobile Apps</span><i>●</i><span>E-commerce</span><i>●</i><span>Dashboards</span><i>●</i><span>APIs</span><i>●</i><span>AR / EN</span><i>●</i><span>Motion</span><i>●</i><span>Responsive</span><i>●</i>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <div class="hero-status" data-hero><span class="pulse"></span><span data-i18n="hero.status">Available for freelance & full-time roles</span></div>
+        <p class="hero-role" data-hero><span data-i18n="hero.iBuild">I build</span> <span class="rotator" id="rotator" aria-live="polite"></span></p>
+        <p class="hero-desc" data-hero data-i18n="hero.desc">Full stack (MEAN) & Flutter developer from Egypt.</p>
+        <div class="hero-cta" data-hero>
+          <a href="#work" class="btn btn-primary magnetic"><span data-i18n="hero.cta1">View my work</span><i class="bi bi-arrow-down-right"></i></a>
+          <a href="resume/Mohamed-Alaa-CV.pdf" class="btn btn-ghost magnetic" download><i class="bi bi-file-earmark-arrow-down"></i><span data-i18n="hero.cta2">Download CV</span></a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <p class="hero-statement" data-hero data-i18n-html="hero.statement">Apps that feel <em>alive</em> on every screen.</p>
+        <div class="hero-meta" data-hero>
+          <div class="socials">
             <a href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://www.linkedin.com/in/mohamed-3laa/?isSelfProfile=true" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a href="mailto:mohamed5336053@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/mohamed-3laa/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://wa.me/201008150149" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="mailto:mohamed5336053@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
           </div>
-        </div>
-
-        <div class="col-lg-6" data-reveal="fade-left">
-          <div class="terminal-card">
-            <div class="terminal-titlebar">
-              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
-              <span class="terminal-title">mohamed@portfolio: ~</span>
-            </div>
-            <div class="terminal-body" id="terminalBody" aria-label="Terminal introduction, decorative">
-              <!-- filled by JS -->
-            </div>
-          </div>
+          <div class="hero-clock"><i class="bi bi-geo-alt-fill"></i> <span data-i18n="hero.localTime">Qena, Egypt</span> · <span class="clock" data-clock>--:--</span></div>
         </div>
       </div>
     </div>
-    <a href="#about" class="scroll-cue" aria-label="Scroll to About section"><i class="bi bi-chevron-down"></i></a>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll down"><span data-i18n="hero.scroll">Scroll</span><i></i></a>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section">
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section about">
     <div class="container">
-      <div class="row gy-5 align-items-start">
-        <div class="col-lg-6" data-reveal="fade-up">
-          <h2 class="section-title">About Me</h2>
-          <p class="section-text">
-            I am a 21-year-old Information Technology student with a strong interest in Full Stack Web Development and
-            practical software development. I enjoy building complete applications, working with APIs and databases,
-            and understanding how different parts of a system work together.
-          </p>
-          <p class="section-text">
-            My current development stack includes Angular on the frontend and Node.js/Express.js with MongoDB on the
-            backend. I have also worked with authentication, REST APIs, Cloudinary image storage, Postman, Git/GitHub,
-            and deployment-related concepts.
-          </p>
-          <p class="section-text">
-            Alongside development, I'm expanding my knowledge in AWS, cloud computing, networking, cybersecurity, and
-            technical support.
-          </p>
-        </div>
-        <div class="col-lg-6" data-reveal="fade-up">
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="stat-card">
-                <span class="stat-number" data-count="21">0</span>
-                <span class="stat-label">Age</span>
+      <div class="section-head">
+        <span class="eyebrow" data-reveal data-i18n="about.eyebrow">01 — About me</span>
+        <h2 class="section-title" data-split data-i18n-html="about.title">Code, design & a little <em>obsession</em> with details.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual">
+          <!-- swinging ID badge -->
+          <div class="badge-zone" id="badgeZone" aria-hidden="true">
+            <span class="badge-pin"><i></i></span>
+            <svg class="lanyard" id="lanyard">
+              <defs>
+                <linearGradient id="strapGrad" x1="0" x2="1">
+                  <stop offset="0" stop-color="#b8331d"/><stop offset=".5" stop-color="#ff4d2d"/><stop offset="1" stop-color="#b8331d"/>
+                </linearGradient>
+              </defs>
+              <path id="strapShadow" class="strap-shadow" d=""/>
+              <path id="strapPath" class="strap" d=""/>
+              <text class="strap-text"><textPath href="#strapPath" startOffset="0" id="strapText">MOHAMED ALAA ✦ FULL STACK ✦ FLUTTER ✦ MOHAMED ALAA ✦ FULL STACK ✦ FLUTTER ✦ MOHAMED ALAA ✦</textPath></text>
+            </svg>
+            <div class="id-card" id="idCard">
+              <div class="id-clip"><span></span></div>
+              <div class="id-face">
+                <div class="id-sheen"></div>
+                <div class="id-head">
+                  <span class="id-logo">MA<b>.</b></span>
+                  <span class="id-type">DEVELOPER</span>
+                </div>
+                <div class="id-photo"><img src="assets/images/mohamed-cutout.webp" alt="" draggable="false" loading="lazy"></div>
+                <div class="id-name" data-i18n-html="badge.name"><span>Mohamed</span> Alaa</div>
+                <div class="id-role" data-i18n="badge.role">Full Stack & Flutter Dev</div>
+                <dl class="id-meta">
+                  <div><dt data-i18n="badge.based">Based in</dt><dd data-i18n="badge.basedVal">Qena, EG</dd></div>
+                  <div><dt data-i18n="badge.stack">Stack</dt><dd data-i18n="badge.stackVal">MEAN + Flutter</dd></div>
+                </dl>
+                <div class="id-foot">
+                  <div class="id-barcode"></div>
+                  <span class="id-status"><i></i><span data-i18n="badge.status">Open to work</span></span>
+                </div>
               </div>
             </div>
-            <div class="col-6">
-              <div class="stat-card">
-                <span class="stat-number-text">IT</span>
-                <span class="stat-label">Field of Study</span>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="stat-card">
-                <span class="stat-number-text">Full Stack</span>
-                <span class="stat-label">Development Focus</span>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="stat-card">
-                <span class="stat-number-text">AWS + Security</span>
-                <span class="stat-label">Learning Areas</span>
-              </div>
-            </div>
+            <p class="badge-hint"><i class="bi bi-hand-index"></i> <span data-i18n="hero.drag">drag the badge</span></p>
+          </div>
+          <div class="about-chip"><i class="bi bi-lightning-charge-fill"></i><span data-i18n="about.chip">Building since 2024</span></div>
+        </div>
+
+        <div class="about-body">
+          <p class="about-lead" data-scrub data-i18n="about.lead">I'm Mohamed Alaa…</p>
+          <p class="about-text" data-reveal data-i18n="about.text">I care about the full journey…</p>
+
+          <dl class="facts" data-reveal>
+            <div><dt data-i18n="about.fact1k">Based in</dt><dd data-i18n="about.fact1v">Qena, Egypt</dd></div>
+            <div><dt data-i18n="about.fact2k">Studying</dt><dd data-i18n="about.fact2v">CS & AI</dd></div>
+            <div><dt data-i18n="about.fact3k">Languages</dt><dd data-i18n="about.fact3v">Arabic · English</dd></div>
+            <div><dt data-i18n="about.fact4k">Focus</dt><dd data-i18n="about.fact4v">MEAN Stack · Flutter</dd></div>
+          </dl>
+
+          <div class="stats">
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="8">0</span><sup>+</sup></span><span class="stat-label" data-i18n="stat.projects">Projects shipped</span></div>
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="1">0</span><sup>+</sup></span><span class="stat-label" data-i18n="stat.years">Year of hands-on building</span></div>
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="180">0</span><sup>h</sup></span><span class="stat-label" data-i18n="stat.hours">Hours of NTI training</span></div>
+            <div class="stat" data-reveal><span class="stat-num"><span data-count="92">0</span><sup>%</sup></span><span class="stat-label" data-i18n="stat.score">NTI final score</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section section-alt">
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="section skills">
     <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">Skills</h2>
-      <p class="section-lede" data-reveal="fade-up">Technologies I use, and technologies I'm actively learning.</p>
+      <div class="section-head section-head--center">
+        <span class="eyebrow" data-reveal data-i18n="skills.eyebrow">02 — Skills</span>
+        <h2 class="section-title" data-split data-i18n-html="skills.title">A stack that covers the <em>whole</em> product.</h2>
+        <p class="section-lede" data-reveal data-i18n="skills.lede">Hover a category to light up its tools in the orbit.</p>
+      </div>
 
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-code-slash"></i> Frontend Development</h3>
-            <ul class="skill-list">
-              <li><span>HTML5</span><em>Hands-on</em></li>
-              <li><span>CSS3</span><em>Hands-on</em></li>
-              <li><span>JavaScript</span><em>Hands-on</em></li>
-              <li><span>Bootstrap</span><em>Hands-on</em></li>
-              <li><span>Angular 16</span><em>Intermediate</em></li>
-              <li><span>TypeScript</span><em>Intermediate</em></li>
-              <li><span>Reactive Forms</span><em>Familiar</em></li>
-            </ul>
+      <div class="skills-grid">
+        <div class="orbit-wrap" data-reveal>
+          <div class="orbit" id="orbit">
+            <svg class="orbit-rings" id="orbitRings" aria-hidden="true"></svg>
+            <div class="orbit-core"><span>MA</span><small>&lt;/&gt;</small></div>
+            <div class="orbit-items" id="orbitItems"></div>
+            <div class="orbit-tip" id="orbitTip"></div>
           </div>
         </div>
-
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-hdd-network"></i> Backend Development</h3>
-            <ul class="skill-list">
-              <li><span>Node.js</span><em>Intermediate</em></li>
-              <li><span>Express.js</span><em>Intermediate</em></li>
-              <li><span>REST APIs</span><em>Hands-on</em></li>
-              <li><span>JWT / Authentication</span><em>Hands-on</em></li>
-              <li><span>Nodemailer</span><em>Familiar</em></li>
-              <li><span>Multer</span><em>Familiar</em></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-database"></i> Database</h3>
-            <ul class="skill-list">
-              <li><span>MongoDB</span><em>Intermediate</em></li>
-              <li><span>MongoDB Atlas</span><em>Hands-on</em></li>
-              <li><span>Mongoose</span><em>Intermediate</em></li>
-              <li><span>MySQL</span><em>Familiar</em></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-cloud"></i> Cloud</h3>
-            <ul class="skill-list">
-              <li><span>AWS</span><em>Learning</em></li>
-              <li><span>EC2</span><em>Hands-on</em></li>
-              <li><span>RDS</span><em>Hands-on</em></li>
-              <li><span>EBS</span><em>Familiar</em></li>
-              <li><span>IAM</span><em>Familiar</em></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-diagram-3"></i> Networking</h3>
-            <ul class="skill-list">
-              <li><span>TCP/IP</span><em>Good Knowledge</em></li>
-              <li><span>DNS</span><em>Good Knowledge</em></li>
-              <li><span>DHCP</span><em>Good Knowledge</em></li>
-              <li><span>VLAN</span><em>Familiar</em></li>
-              <li><span>Routing &amp; Switching</span><em>Familiar</em></li>
-              <li><span>Subnetting</span><em>Good Knowledge</em></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-shield-lock"></i> Cybersecurity</h3>
-            <ul class="skill-list">
-              <li><span>Cybersecurity Fundamentals</span><em>Learning</em></li>
-              <li><span>Network Security Fundamentals</span><em>Learning</em></li>
-              <li><span>Firewall Concepts</span><em>Familiar</em></li>
-              <li><span>VPN Concepts</span><em>Familiar</em></li>
-              <li><span>Security Monitoring Fundamentals</span><em>Learning</em></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="skill-card">
-            <h3><i class="bi bi-tools"></i> Tools</h3>
-            <ul class="skill-list">
-              <li><span>Git &amp; GitHub</span><em>Hands-on</em></li>
-              <li><span>VS Code</span><em>Hands-on</em></li>
-              <li><span>Postman</span><em>Hands-on</em></li>
-              <li><span>npm</span><em>Hands-on</em></li>
-            </ul>
-          </div>
-        </div>
+        <div class="skill-groups" id="skillGroups"></div>
       </div>
     </div>
   </section>
 
-  <!-- WHAT I CAN BUILD -->
-  <section id="build" class="section">
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="section services">
     <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">What I Can Build</h2>
-      <p class="section-lede" data-reveal="fade-up">Practical work I take on as I grow — not commercial services, but real capability.</p>
-
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="build-card">
-            <i class="bi bi-layers"></i>
-            <h3>Full Stack Web Applications</h3>
-            <p>Building complete web applications with Angular, Node.js, Express.js, and MongoDB.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="build-card">
-            <i class="bi bi-window"></i>
-            <h3>Frontend Development</h3>
-            <p>Responsive and interactive interfaces using HTML, CSS, JavaScript, Bootstrap, Angular, and TypeScript.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="build-card">
-            <i class="bi bi-plug"></i>
-            <h3>Backend APIs</h3>
-            <p>Building REST APIs, authentication systems, database integrations, and server-side functionality.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="build-card">
-            <i class="bi bi-server"></i>
-            <h3>Database-Driven Applications</h3>
-            <p>Working with MongoDB, Mongoose, MongoDB Atlas, and MySQL.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="build-card">
-            <i class="bi bi-router"></i>
-            <h3>IT &amp; Networking Projects</h3>
-            <p>Applying IT, networking, and infrastructure concepts in practical projects and labs.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4" data-reveal="fade-up">
-          <div class="build-card">
-            <i class="bi bi-shield-check"></i>
-            <h3>Cloud &amp; Cybersecurity Learning Projects</h3>
-            <p>Building practical projects while developing knowledge in AWS, cloud infrastructure, networking, and cybersecurity.</p>
-          </div>
-        </div>
+      <div class="section-head">
+        <span class="eyebrow" data-reveal data-i18n="services.eyebrow">What I do</span>
+        <h2 class="section-title" data-split data-i18n-html="services.title">From idea to <em>launch</em>.</h2>
       </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section section-alt">
-    <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">Featured Projects</h2>
-      <p class="section-lede" data-reveal="fade-up">Real projects from my development journey.</p>
-
-      <div class="project-controls" data-reveal="fade-up">
-        <div class="filter-group" id="filterGroup" role="tablist" aria-label="Filter projects by category">
-          <button class="filter-btn active" data-filter="all" type="button">All</button>
-          <button class="filter-btn" data-filter="Full Stack" type="button">Full Stack</button>
-          <button class="filter-btn" data-filter="Frontend" type="button">Frontend</button>
-          <button class="filter-btn" data-filter="Backend" type="button">Backend</button>
-          <button class="filter-btn" data-filter="Cloud" type="button">Cloud</button>
-          <button class="filter-btn" data-filter="Cybersecurity" type="button">Cybersecurity</button>
-          <button class="filter-btn" data-filter="Networking" type="button">Networking</button>
-        </div>
-        <div class="search-group">
-          <i class="bi bi-search"></i>
-          <input type="search" id="projectSearch" placeholder="Search projects..." aria-label="Search projects">
-        </div>
-      </div>
-
-      <div class="row g-4" id="projectsGrid" data-reveal="fade-up">
-        <!-- rendered by projects.js -->
-      </div>
-      <p class="text-center empty-state d-none" id="projectsEmpty">No projects match your search.</p>
-    </div>
-  </section>
-
-  <!-- PROJECT DETAILS MODAL -->
-  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title h5" id="projectModalLabel"></h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body" id="projectModalBody">
-          <!-- rendered by projects.js -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LEARNING JOURNEY -->
-  <section id="journey" class="section">
-    <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">Learning Journey</h2>
-      <p class="section-lede" data-reveal="fade-up">No fixed jobs yet — this is how my skills have actually developed.</p>
-
-      <ol class="timeline" data-reveal="fade-up">
-        <li class="timeline-item">
-          <div class="timeline-marker"><i class="bi bi-mortarboard"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-tag">Current</span>
-            <h3>Information Technology Student</h3>
-            <ul>
-              <li>Studying Information Technology</li>
-              <li>Developing web applications</li>
-              <li>Learning software engineering concepts</li>
-              <li>Working on practical projects</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-marker"><i class="bi bi-code-square"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-tag">Hands-on Projects &amp; Training</span>
-            <h3>Full Stack Development</h3>
-            <ul>
-              <li>Angular</li>
-              <li>Node.js / Express.js</li>
-              <li>MongoDB</li>
-              <li>REST APIs &amp; Authentication</li>
-              <li>Git / GitHub</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-marker"><i class="bi bi-cloud-arrow-up"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-tag">AWS Practical Labs</span>
-            <h3>Cloud Computing</h3>
-            <ul>
-              <li>EC2</li>
-              <li>RDS</li>
-              <li>EBS</li>
-              <li>IAM</li>
-              <li>Security Groups</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-marker"><i class="bi bi-shield-lock"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-tag">Training &amp; Self-Learning</span>
-            <h3>Cybersecurity &amp; Networking</h3>
-            <ul>
-              <li>Networking fundamentals</li>
-              <li>Security fundamentals</li>
-              <li>Firewall concepts</li>
-              <li>VPN</li>
-              <li>Network security</li>
-            </ul>
-          </div>
-        </li>
+      <ol class="svc-list">
+        <li class="svc" data-reveal><span class="svc-num">01</span><h3 class="svc-title" data-i18n="svc1.t">Web Applications</h3><p class="svc-desc" data-i18n="svc1.d"></p><i class="bi bi-window-stack svc-ico"></i></li>
+        <li class="svc" data-reveal><span class="svc-num">02</span><h3 class="svc-title" data-i18n="svc2.t">Mobile Apps</h3><p class="svc-desc" data-i18n="svc2.d"></p><i class="bi bi-phone-vibrate svc-ico"></i></li>
+        <li class="svc" data-reveal><span class="svc-num">03</span><h3 class="svc-title" data-i18n="svc3.t">E-commerce</h3><p class="svc-desc" data-i18n="svc3.d"></p><i class="bi bi-bag-heart svc-ico"></i></li>
+        <li class="svc" data-reveal><span class="svc-num">04</span><h3 class="svc-title" data-i18n="svc4.t">Backend & APIs</h3><p class="svc-desc" data-i18n="svc4.d"></p><i class="bi bi-hdd-network svc-ico"></i></li>
       </ol>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education" class="section section-alt">
+  <!-- ============ WORK ============ -->
+  <section id="work" class="section work">
     <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">Education</h2>
-      <div class="education-card" data-reveal="fade-up">
-        <div class="education-icon"><i class="bi bi-mortarboard-fill"></i></div>
+      <div class="section-head work-head">
         <div>
-          <h3>Faculty of Computers and Artificial Intelligence</h3>
-          <p class="education-dept">Department of Information Technology</p>
-          <p class="education-focus">Current learning focus: Full Stack Web Development, Cloud Computing, and Cybersecurity fundamentals.</p>
-          <div class="education-tags">
-            <span>Web Development</span>
-            <span>Databases</span>
-            <span>Networking</span>
-            <span>Cybersecurity</span>
-            <span>Software Engineering</span>
-            <span>Cloud Computing</span>
-            <span>AI Fundamentals</span>
-            <span>Computer Systems</span>
-          </div>
+          <span class="eyebrow" data-reveal data-i18n="work.eyebrow">03 — Selected work</span>
+          <h2 class="section-title" data-split data-i18n-html="work.title">Things I've <em>built</em>.</h2>
         </div>
+        <div class="work-head-side" data-reveal>
+          <span class="work-count"><b id="workCount">08</b></span>
+          <p class="section-lede" data-i18n="work.lede">Live projects — hover a screen to scroll through the whole page.</p>
+        </div>
+      </div>
+      <div class="work-stack" id="workStack"></div>
+    </div>
+  </section>
+
+  <!-- ============ MOBILE / FLUTTER ============ -->
+  <section id="mobile" class="section mobile">
+    <div class="mobile-bg" aria-hidden="true"></div>
+    <div class="container mobile-grid">
+      <div class="mobile-copy">
+        <span class="eyebrow eyebrow--flutter" data-reveal data-i18n="mobile.eyebrow">04 — Mobile development</span>
+        <h2 class="section-title" data-split data-i18n-html="mobile.title">I don't stop at the browser. I ship <em>Flutter</em> apps too.</h2>
+        <p class="section-text" data-reveal data-i18n="mobile.text"></p>
+        <ul class="mobile-features">
+          <li data-reveal><i class="bi bi-diagram-3"></i><span data-i18n="mf1"></span></li>
+          <li data-reveal><i class="bi bi-signpost-split"></i><span data-i18n="mf2"></span></li>
+          <li data-reveal><i class="bi bi-cloud-arrow-down"></i><span data-i18n="mf3"></span></li>
+          <li data-reveal><i class="bi bi-chat-dots"></i><span data-i18n="mf4"></span></li>
+          <li data-reveal><i class="bi bi-graph-up-arrow"></i><span data-i18n="mf5"></span></li>
+          <li data-reveal><i class="bi bi-translate"></i><span data-i18n="mf6"></span></li>
+        </ul>
+        <div class="code-card" data-reveal>
+          <div class="code-bar"><i></i><i></i><i></i><span>coaches_provider.dart</span></div>
+          <pre><code id="dartCode"></code></pre>
+        </div>
+        <div class="mobile-actions" data-reveal>
+          <button class="btn btn-flutter magnetic" type="button" data-open="o-gym"><span data-i18n="mobile.cta">See the case study</span><i class="bi bi-arrow-right"></i></button>
+          <div class="platforms"><span><i class="bi bi-android2"></i> Android</span><span><i class="bi bi-apple"></i> iOS</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" width="16" height="16"> Flutter</span></div>
+        </div>
+      </div>
+
+      <div class="phones" id="phones">
+        <div class="phone phone--left" data-depth="0.6"><div class="phone-screen"><img src="assets/projects/ogym-coaches.jpg" alt="O GYM — coaches screen" loading="lazy"></div></div>
+        <div class="phone phone--center" data-depth="1"><div class="phone-island"></div><div class="phone-screen" id="phoneCycle">
+          <img src="assets/projects/ogym-welcome.jpg" alt="O GYM — onboarding" class="is-active">
+          <img src="assets/projects/ogym-home.jpg" alt="O GYM — home" loading="lazy">
+          <img src="assets/projects/ogym-programs.jpg" alt="O GYM — programs" loading="lazy">
+          <img src="assets/projects/ogym-login.jpg" alt="O GYM — login" loading="lazy">
+        </div></div>
+        <div class="phone phone--right" data-depth="0.8"><div class="phone-screen"><img src="assets/projects/ogym-home.jpg" alt="O GYM — home screen" loading="lazy"></div></div>
+        <span class="float-chip chip-1"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="" width="18" height="18"> Dart 3</span>
+        <span class="float-chip chip-2"><i class="bi bi-lightning-charge-fill"></i> Riverpod</span>
+        <span class="float-chip chip-3"><i class="bi bi-translate"></i> AR / EN</span>
       </div>
     </div>
   </section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="certifications" class="section">
+  <!-- ============ JOURNEY ============ -->
+  <section id="journey" class="section journey">
     <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">Certifications &amp; Training</h2>
-      <p class="section-lede" data-reveal="fade-up">Add your real certificates below — placeholders are marked clearly until replaced.</p>
+      <div class="section-head section-head--center">
+        <span class="eyebrow" data-reveal data-i18n="journey.eyebrow">05 — Journey</span>
+        <h2 class="section-title" data-split data-i18n-html="journey.title">How I got <em>here</em>.</h2>
+      </div>
 
-      <div class="row g-4" data-reveal="fade-up">
-        <div class="col-md-6 col-lg-4">
-          <div class="cert-card">
-            <i class="bi bi-patch-check"></i>
-            <h3>CERTIFICATE_NAME</h3>
-            <p class="cert-org">ORGANIZATION</p>
-            <p class="cert-date">DATE</p>
-            <a href="CERTIFICATE_FILE" class="btn btn-sm btn-cert-view">View Certificate</a>
+      <div class="timeline" id="timeline">
+        <div class="timeline-line" aria-hidden="true"><i id="timelineFill"></i></div>
+        <article class="tl-item" data-tl>
+          <span class="tl-dot"><i class="bi bi-mortarboard-fill"></i></span>
+          <div class="tl-card"><span class="tl-date" data-i18n="j1.date"></span><h3 data-i18n="j1.t"></h3><p data-i18n="j1.p"></p></div>
+        </article>
+        <article class="tl-item" data-tl>
+          <span class="tl-dot"><i class="bi bi-house-heart-fill"></i></span>
+          <div class="tl-card"><span class="tl-date" data-i18n="j2.date"></span><h3 data-i18n="j2.t"></h3><p data-i18n="j2.p"></p></div>
+        </article>
+        <article class="tl-item tl-item--cert" data-tl>
+          <span class="tl-dot"><i class="bi bi-patch-check-fill"></i></span>
+          <div class="tl-card">
+            <span class="tl-date" data-i18n="j3.date"></span><h3 data-i18n="j3.t"></h3><p data-i18n="j3.p"></p>
+            <button class="cert-thumb" type="button" id="certOpen">
+              <img src="assets/certificates/nti-mean-stack.jpg" alt="NTI MEAN Stack certificate — Mohamed Alaa" loading="lazy">
+              <span><i class="bi bi-arrows-fullscreen"></i> <span data-i18n="j3.btn">View certificate</span></span>
+            </button>
           </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="cert-card">
-            <i class="bi bi-patch-check"></i>
-            <h3>CERTIFICATE_NAME</h3>
-            <p class="cert-org">ORGANIZATION</p>
-            <p class="cert-date">DATE</p>
-            <a href="CERTIFICATE_FILE" class="btn btn-sm btn-cert-view">View Certificate</a>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <div class="cert-card">
-            <i class="bi bi-patch-check"></i>
-            <h3>CERTIFICATE_NAME</h3>
-            <p class="cert-org">ORGANIZATION</p>
-            <p class="cert-date">DATE</p>
-            <a href="CERTIFICATE_FILE" class="btn btn-sm btn-cert-view">View Certificate</a>
-          </div>
-        </div>
+        </article>
+        <article class="tl-item" data-tl>
+          <span class="tl-dot"><i class="bi bi-rocket-takeoff-fill"></i></span>
+          <div class="tl-card"><span class="tl-date" data-i18n="j4.date"></span><h3 data-i18n="j4.t"></h3><p data-i18n="j4.p"></p></div>
+        </article>
+        <article class="tl-item" data-tl>
+          <span class="tl-dot tl-dot--flutter"><i class="bi bi-phone-fill"></i></span>
+          <div class="tl-card"><span class="tl-date" data-i18n="j5.date"></span><h3 data-i18n="j5.t"></h3><p data-i18n="j5.p"></p></div>
+        </article>
+        <article class="tl-item" data-tl>
+          <span class="tl-dot"><i class="bi bi-cloud-fill"></i></span>
+          <div class="tl-card"><span class="tl-date" data-i18n="j6.date"></span><h3 data-i18n="j6.t"></h3><p data-i18n="j6.p"></p></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- GITHUB -->
-  <section id="github" class="section section-alt">
+  <!-- ============ GITHUB ============ -->
+  <section id="github" class="section github">
     <div class="container">
-      <h2 class="section-title" data-reveal="fade-up">GitHub &amp; Projects</h2>
-      <p class="section-lede" data-reveal="fade-up">Explore my repositories, experiments, and development journey.</p>
-
-      <div id="githubStatus" class="github-status" data-reveal="fade-up">
-        <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
-        <span>Loading repositories from GitHub...</span>
+      <div class="section-head work-head">
+        <div>
+          <span class="eyebrow" data-reveal data-i18n="gh.eyebrow">06 — Open source</span>
+          <h2 class="section-title" data-split data-i18n-html="gh.title">Fresh from my <em>GitHub</em>.</h2>
+        </div>
+        <a class="btn btn-ghost magnetic" href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener" data-reveal><i class="bi bi-github"></i><span data-i18n="gh.all">All repositories</span></a>
       </div>
-
-      <div class="row g-4" id="githubGrid" data-reveal="fade-up"></div>
+      <div class="gh-status" id="githubStatus"><span class="spinner"></span><span data-i18n="gh.loading">Loading repositories…</span></div>
+      <div class="gh-grid" id="githubGrid"></div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="row g-5">
-        <div class="col-lg-5" data-reveal="fade-right">
-          <h2 class="section-title">Let's Connect</h2>
-          <p class="section-text">I'm always interested in learning, building projects, and connecting with people in technology.</p>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section contact">
+    <div class="contact-marquee" aria-hidden="true"><div class="contact-marquee-track" data-marquee>
+      <span data-i18n="contact.marquee">LET'S WORK TOGETHER</span><i>✦</i><span data-i18n="contact.marquee">LET'S WORK TOGETHER</span><i>✦</i><span data-i18n="contact.marquee">LET'S WORK TOGETHER</span><i>✦</i>
+    </div></div>
 
-          <ul class="contact-list">
-            <li><i class="bi bi-envelope"></i><a href="mailto:mohamed5336053@gmail.com">mohamed5336053@gmail.com</a></li>
-            <li><i class="bi bi-github"></i><a href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener">github.com/mohamed-alaa3</a></li>
-            <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/mohamed-3laa/?isSelfProfile=true" target="_blank" rel="noopener">mohamed-3laa</a></li>
-            <li><i class="bi bi-geo-alt"></i><span>Egypt</span></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-7" data-reveal="fade-left">
-          <form id="contactForm" class="contact-form" novalidate>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="cf-name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="cf-name" name="name" required minlength="2">
-                <div class="invalid-feedback">Please enter your name.</div>
-              </div>
-              <div class="col-md-6">
-                <label for="cf-email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="cf-email" name="email" required>
-                <div class="invalid-feedback">Please enter a valid email address.</div>
-              </div>
-              <div class="col-12">
-                <label for="cf-subject" class="form-label">Subject</label>
-                <input type="text" class="form-control" id="cf-subject" name="subject" required minlength="3">
-                <div class="invalid-feedback">Please enter a subject.</div>
-              </div>
-              <div class="col-12">
-                <label for="cf-message" class="form-label">Message</label>
-                <textarea class="form-control" id="cf-message" name="message" rows="5" required minlength="10"></textarea>
-                <div class="invalid-feedback">Please write a message (at least 10 characters).</div>
-              </div>
-              <div class="col-12">
-                <button type="submit" class="btn btn-primary-cta w-100 w-sm-auto">Send Message</button>
-                <p class="form-note">This form is not yet connected to an email service. It is ready for integration with EmailJS, Formspree, or a Node.js API.</p>
-              </div>
-            </div>
-          </form>
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow" data-reveal data-i18n="contact.eyebrow">07 — Contact</span>
+        <h2 class="section-title" data-split data-i18n-html="contact.title">Have an idea? Let's make it <em>real</em>.</h2>
+        <p class="section-text" data-reveal data-i18n="contact.text"></p>
+        <div class="contact-cards">
+          <a class="c-card" data-reveal href="mailto:mohamed5336053@gmail.com"><i class="bi bi-envelope-paper-fill"></i><span><small data-i18n="contact.email">Email</small><b>mohamed5336053@gmail.com</b></span><i class="bi bi-arrow-up-right c-arrow"></i></a>
+          <a class="c-card" data-reveal href="https://wa.me/201008150149" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><span><small data-i18n="contact.whatsapp">WhatsApp</small><b dir="ltr">+20 100 815 0149</b></span><i class="bi bi-arrow-up-right c-arrow"></i></a>
+          <a class="c-card" data-reveal href="https://www.linkedin.com/in/mohamed-3laa/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i><span><small data-i18n="contact.linkedin">LinkedIn</small><b>in/mohamed-3laa</b></span><i class="bi bi-arrow-up-right c-arrow"></i></a>
+          <a class="c-card" data-reveal href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener"><i class="bi bi-github"></i><span><small data-i18n="contact.github">GitHub</small><b>mohamed-alaa3</b></span><i class="bi bi-arrow-up-right c-arrow"></i></a>
         </div>
       </div>
+
+      <form id="contactForm" class="contact-form" novalidate data-reveal>
+        <div class="field">
+          <input type="text" id="cf-name" name="name" required minlength="2" placeholder=" " autocomplete="name">
+          <label for="cf-name" data-i18n="form.name">Your name</label>
+          <small class="err" data-i18n="form.errName"></small>
+        </div>
+        <div class="field">
+          <input type="email" id="cf-email" name="email" required placeholder=" " autocomplete="email">
+          <label for="cf-email" data-i18n="form.email">Email address</label>
+          <small class="err" data-i18n="form.errEmail"></small>
+        </div>
+        <div class="field field--full">
+          <input type="text" id="cf-subject" name="subject" required minlength="3" placeholder=" ">
+          <label for="cf-subject" data-i18n="form.subject">Subject</label>
+          <small class="err" data-i18n="form.errSubject"></small>
+        </div>
+        <div class="field field--full">
+          <textarea id="cf-message" name="message" rows="5" required minlength="10" placeholder=" "></textarea>
+          <label for="cf-message" data-i18n="form.message">Tell me about your project…</label>
+          <small class="err" data-i18n="form.errMessage"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg magnetic field--full" id="cfSubmit"><span data-i18n="form.send">Send message</span><i class="bi bi-send-fill"></i></button>
+      </form>
     </div>
   </section>
-
 </main>
 
-<!-- FOOTER -->
+<!-- ============ FOOTER ============ -->
 <footer class="footer">
   <div class="container">
     <div class="footer-top">
       <div>
-        <a class="footer-brand" href="#home">Mohamed Alaa<span class="brand-dot">.</span></a>
-        <p>IT Student | Full Stack Developer</p>
+        <a class="nav-logo" href="#home"><span class="nav-logo-mark">MA</span><span class="nav-logo-dot"></span></a>
+        <p class="footer-tag" data-i18n="footer.tag">Full Stack & Flutter Developer</p>
       </div>
-      <div class="footer-links">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-socials">
-        <h4>Social</h4>
-        <div class="socials-row">
-          <a href="https://github.com/mohamed-alaa3" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-          <a href="[ADD YOUR LINKEDIN URL]" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="mailto:[ADD YOUR EMAIL ADDRESS]" aria-label="Email"><i class="bi bi-envelope"></i></a>
-        </div>
-      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#mobile" data-i18n="nav.mobile">Mobile</a>
+        <a href="#journey" data-i18n="nav.journey">Journey</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="footer-time"><small data-i18n="footer.time">Local time</small><b><span data-clock>--:--</span> · EET</b></div>
+      <button class="to-top magnetic" id="toTop" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="22" id="toTopRing"/></svg>
+        <i class="bi bi-arrow-up"></i>
+      </button>
     </div>
+    <div class="footer-giant" aria-hidden="true"><span>MOHAMED</span><img class="footer-person" src="assets/images/mohamed-full-cutout.webp" alt="" width="423" height="1500" loading="lazy" draggable="false"><span>ALAA</span></div>
     <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Mohamed Alaa. All Rights Reserved.</p>
-      <p>Designed &amp; Developed by Mohamed Alaa</p>
+      <p>&copy; <span id="year"></span> Mohamed Alaa. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <p data-i18n="footer.built">Designed & built by Mohamed Alaa</p>
     </div>
   </div>
 </footer>
 
-<button id="backToTop" aria-label="Back to top" type="button"><i class="bi bi-arrow-up"></i></button>
+<!-- ============ CASE STUDY MODAL ============ -->
+<div class="case" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="caseTitle">
+  <div class="case-panel" data-lenis-prevent>
+    <button class="case-close" id="caseClose" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div class="case-content" id="caseContent"></div>
+  </div>
+</div>
 
-<!-- Toast container -->
-<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+<!-- ============ CERTIFICATE LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="case-close" id="lightboxClose" type="button" data-i18n-attr="aria-label:cert.close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+  <img src="assets/certificates/nti-mean-stack.jpg" alt="NTI MEAN Stack Web Development certificate — Mohamed Alaa">
+</div>
 
-<!-- Scripts -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" defer></script>
+<div class="toasts" id="toastContainer" aria-live="polite"></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/starfield.js" defer></script>
+<script src="js/badge.js" defer></script>
+<script src="js/skills.js" defer></script>
 <script src="js/projects.js" defer></script>
 <script src="js/github.js" defer></script>
 <script src="js/contact.js" defer></script>
+<script src="js/assistant.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </body>
 </html>

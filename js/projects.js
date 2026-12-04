@@ -1,189 +1,187 @@
 /* =========================================================
-   PROJECT DATA
-   Edit this array to add, remove, or update projects.
-   Leave "github" or "demo" as null to hide that button.
+   WORK — stacked project cards, hover-scroll screenshots,
+   and a full-screen case study that grows out of the click point
    ========================================================= */
-const PROJECTS = [
-  {
-    id: "dar-real-estate",
-    name: "DAR - Real Estate Platform",
-    category: "Full Stack",
-    image: null, // e.g. "assets/projects/dar-cover.jpg"
-    description: "A full-stack real estate platform designed for browsing and managing properties. The project includes a modern frontend, backend APIs, database integration, authentication, and property image management.",
-    technologies: ["Angular 16", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Cloudinary", "Multer", "Bootstrap"],
-    features: [
-      "User authentication",
-      "Property listings and management",
-      "Property categories and locations",
-      "Property status tracking",
-      "Image upload with Cloudinary storage",
-      "REST API integration"
-    ],
-    learned: "Structuring a full-stack application around a real domain (real estate), connecting an Angular frontend to a Node/Express API, and handling authenticated image uploads with Cloudinary.",
-    challenges: "Keeping property data consistent across creation, editing and image management while integrating third-party cloud storage.",
-    role: "Full stack developer — built both the Angular frontend and the Node.js/Express/MongoDB backend.",
-    github: null, // "[ADD YOUR GITHUB REPO URL]"
-    demo: null    // "[ADD YOUR LIVE DEMO URL]"
-  },
-  {
-    id: "souq-mini",
-    name: "Souq Mini",
-    category: "Full Stack",
-    image: null,
-    description: "A full-stack marketplace application built to practice real-world e-commerce architecture, including product management, authentication, APIs, database integration, and frontend administration.",
-    technologies: ["Angular 16", "Node.js", "Express.js", "MongoDB", "Mongoose", "REST API", "Bootstrap", "Git/GitHub"],
-    features: [
-      "User authentication",
-      "Product management",
-      "Admin dashboard",
-      "Product listing",
-      "API integration",
-      "Database operations"
-    ],
-    learned: "Designing an admin/user separation of concerns and practicing CRUD-heavy REST API design on top of MongoDB.",
-    challenges: "Structuring the admin dashboard so product management stayed simple while the data model grew.",
-    role: "Full stack developer — frontend, backend and database design.",
-    github: null,
-    demo: null
-  },
-  {
-    id: "aws-cloud-labs",
-    name: "AWS Cloud Labs & Infrastructure Projects",
-    category: "Cloud",
-    image: null,
-    description: "A collection of practical AWS labs focused on understanding cloud infrastructure, compute resources, storage, databases, IAM, and application-to-database connectivity. Presented as hands-on AWS labs and learning projects, not production deployments.",
-    technologies: ["AWS EC2", "AWS RDS", "AWS EBS", "AWS IAM", "Security Groups", "Linux", "Web Applications"],
-    features: [
-      "Launching and configuring EC2 instances",
-      "Managing EBS volumes",
-      "Working with RDS databases",
-      "Configuring security groups",
-      "Applying IAM concepts",
-      "Connecting applications to databases"
-    ],
-    learned: "Core AWS building blocks — compute, storage, managed databases and access control — and how they fit together in a simple application setup.",
-    challenges: "Getting security groups and IAM permissions configured correctly so an application could reach its database safely.",
-    role: "Hands-on learner — set up and tore down each lab independently.",
-    github: null,
-    demo: null
+(function () {
+  const stack = document.getElementById("workStack");
+  if (!stack || typeof PROJECTS === "undefined") return;
+
+  const modal = document.getElementById("caseModal");
+  const panel = modal && modal.querySelector(".case-panel");
+  const content = document.getElementById("caseContent");
+  const closeBtn = document.getElementById("caseClose");
+  const total = PROJECTS.length;
+  const pad = (n) => String(n).padStart(2, "0");
+  const host = (url) => { try { return new URL(url).host; } catch (e) { return url; } };
+
+  function isDarkAccent(hex) {
+    const n = parseInt(hex.replace("#", ""), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.5;
   }
-];
 
-let activeFilter = "all";
-let searchTerm = "";
+  /* ---------- card markup ---------- */
+  function infoHTML(p, i) {
+    const live = p.url
+      ? `<a class="btn btn-primary btn-sm magnetic" href="${p.url}" target="_blank" rel="noopener"><span>${t("work.live")}</span><i class="bi bi-arrow-up-right"></i></a>`
+      : `<span class="btn btn-primary btn-sm" aria-disabled="true"><i class="bi bi-phone"></i><span>${t("work.mobileOnly")}</span></span>`;
+    return `
+      <span class="work-index">${pad(i + 1)} <span>/ ${pad(total)}</span></span>
+      <div class="work-tags">${L(p.tags).map((tag) => `<span>${tag}</span>`).join("")}</div>
+      <h3 class="work-title">${L(p.name)}</h3>
+      <p class="work-desc">${L(p.summary)}</p>
+      <ul class="work-stack-list">${p.stack.slice(0, 6).map((s) => `<li>${s}</li>`).join("")}</ul>
+      <div class="work-actions">
+        ${live}
+        <button class="btn btn-ghost btn-sm magnetic" type="button" data-open="${p.id}"><span>${t("work.case")}</span><i class="bi bi-arrow-right"></i></button>
+      </div>`;
+  }
 
-function projectMatches(project) {
-  const matchesFilter = activeFilter === "all" || project.category === activeFilter;
-  const haystack = (project.name + " " + project.description + " " + project.technologies.join(" ")).toLowerCase();
-  const matchesSearch = haystack.includes(searchTerm.toLowerCase());
-  return matchesFilter && matchesSearch;
-}
+  function phonesHTML(p, picks) {
+    return `<div class="mini-phones">${picks.map((k) => `<div class="mini-phone"><div><img src="${p.screens[k]}" alt="${L(p.name)} screen" loading="lazy"></div></div>`).join("")}</div>`;
+  }
 
-function renderProjectCard(project) {
-  const thumb = project.image
-    ? `<img src="${project.image}" alt="${project.name} screenshot" loading="lazy">`
-    : `<i class="bi bi-code-square" aria-hidden="true"></i>`;
-
-  const githubBtn = project.github
-    ? `<a href="${project.github}" target="_blank" rel="noopener" class="btn btn-proj-outline"><i class="bi bi-github"></i> Code</a>`
-    : "";
-  const demoBtn = project.demo
-    ? `<a href="${project.demo}" target="_blank" rel="noopener" class="btn btn-proj-outline"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>`
-    : "";
-
-  return `
-    <div class="col-md-6 col-lg-4 project-item" data-id="${project.id}">
-      <div class="project-card">
-        <div class="project-thumb">${thumb}</div>
-        <div class="project-body">
-          <span class="project-category">${project.category}</span>
-          <h3>${project.name}</h3>
-          <p>${project.description}</p>
-          <div class="project-tech">
-            ${project.technologies.slice(0, 4).map(t => `<span>${t}</span>`).join("")}
-            ${project.technologies.length > 4 ? `<span>+${project.technologies.length - 4}</span>` : ""}
-          </div>
-          <div class="project-actions">
-            ${githubBtn}
-            ${demoBtn}
-            <button type="button" class="btn btn-proj-primary" data-details="${project.id}">Details</button>
-          </div>
+  function browserHTML(p, extraClass = "") {
+    return `
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url"><i class="bi bi-lock-fill"></i>${host(p.url)}</span></div>
+        <div class="browser-screen ${extraClass}" data-cursor="scroll">
+          <img src="${p.image}" alt="${L(p.name)} — full page screenshot" loading="lazy">
+          <span class="screen-hint"><i class="bi bi-mouse"></i><span data-i18n="work.hover">${t("work.hover")}</span></span>
         </div>
-      </div>
-    </div>`;
-}
-
-function renderProjects() {
-  const grid = document.getElementById("projectsGrid");
-  const empty = document.getElementById("projectsEmpty");
-  if (!grid) return;
-
-  const visible = PROJECTS.filter(projectMatches);
-  grid.innerHTML = visible.map(renderProjectCard).join("");
-  empty.classList.toggle("d-none", visible.length > 0);
-
-  grid.querySelectorAll("[data-details]").forEach(btn => {
-    btn.addEventListener("click", () => openProjectModal(btn.getAttribute("data-details")));
-  });
-}
-
-function openProjectModal(id) {
-  const project = PROJECTS.find(p => p.id === id);
-  if (!project) return;
-
-  document.getElementById("projectModalLabel").textContent = project.name;
-
-  const githubBtn = project.github
-    ? `<a href="${project.github}" target="_blank" rel="noopener" class="btn btn-proj-outline"><i class="bi bi-github"></i> GitHub</a>`
-    : "";
-  const demoBtn = project.demo
-    ? `<a href="${project.demo}" target="_blank" rel="noopener" class="btn btn-proj-primary"><i class="bi bi-box-arrow-up-right"></i> Live Demo</a>`
-    : "";
-
-  document.getElementById("projectModalBody").innerHTML = `
-    ${project.image ? `<img src="${project.image}" alt="${project.name} screenshot" loading="lazy">` : ""}
-    <p>${project.description}</p>
-
-    <h4>Main Features</h4>
-    <ul>${project.features.map(f => `<li>${f}</li>`).join("")}</ul>
-
-    <h4>Technologies</h4>
-    <div class="project-tech">${project.technologies.map(t => `<span>${t}</span>`).join("")}</div>
-
-    <h4>What I Learned</h4>
-    <p>${project.learned}</p>
-
-    <h4>Challenges</h4>
-    <p>${project.challenges}</p>
-
-    <h4>My Role</h4>
-    <p>${project.role}</p>
-
-    <div class="project-actions mt-3">${githubBtn} ${demoBtn}</div>
-  `;
-
-  const modalEl = document.getElementById("projectModal");
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-  modal.show();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderProjects();
-
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeFilter = btn.getAttribute("data-filter");
-      renderProjects();
-    });
-  });
-
-  const searchInput = document.getElementById("projectSearch");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchTerm = e.target.value.trim();
-      renderProjects();
-    });
+      </div>`;
   }
-});
+
+  stack.innerHTML = PROJECTS.map((p, i) => `
+    <article class="work-card" id="project-${p.id}" style="--i:${i};--c:${p.accent}" data-light="${isDarkAccent(p.accent) ? 1 : 0}">
+      <div class="work-card-inner">
+        <div class="work-info">${infoHTML(p, i)}</div>
+        <div class="work-visual">${p.type === "mobile" ? phonesHTML(p, [2, 1, 3]) : browserHTML(p)}</div>
+      </div>
+    </article>`).join("");
+
+  const countEl = document.getElementById("workCount");
+  if (countEl) countEl.textContent = pad(total);
+
+  /* ---------- hover-to-scroll screenshots ---------- */
+  function prepScreen(screen) {
+    const img = screen.querySelector("img");
+    if (!img) return;
+    const shift = Math.max(0, img.offsetHeight - screen.clientHeight);
+    screen.style.setProperty("--shift", `${-shift}px`);
+    screen.style.setProperty("--dur", `${Math.max(2.5, shift / 520).toFixed(2)}s`);
+  }
+  stack.querySelectorAll(".browser-screen").forEach((screen) => {
+    const img = screen.querySelector("img");
+    if (img.complete) prepScreen(screen); else img.addEventListener("load", () => prepScreen(screen));
+    screen.addEventListener("pointerenter", () => prepScreen(screen));
+    // touch: tap to play the scroll
+    screen.addEventListener("click", (e) => {
+      if (window.matchMedia("(hover: hover)").matches) return;
+      e.preventDefault();
+      prepScreen(screen);
+      screen.classList.toggle("is-scrolling");
+    });
+  });
+  window.addEventListener("resize", () => stack.querySelectorAll(".browser-screen").forEach(prepScreen));
+
+  /* ---------- language switch: refresh card text only ---------- */
+  document.addEventListener("langchange", () => {
+    PROJECTS.forEach((p, i) => {
+      const card = document.getElementById(`project-${p.id}`);
+      if (card) card.querySelector(".work-info").innerHTML = infoHTML(p, i);
+    });
+    if (modal && modal.classList.contains("is-open") && currentId) fillCase(currentId);
+    document.dispatchEvent(new CustomEvent("contentchange"));
+  });
+
+  /* ---------- case study modal ---------- */
+  let currentId = null, lastFocus = null;
+
+  function fillCase(id) {
+    const i = PROJECTS.findIndex((p) => p.id === id);
+    const p = PROJECTS[i];
+    if (!p) return;
+    const next = PROJECTS[(i + 1) % total];
+    currentId = id;
+    content.style.setProperty("--c", p.accent);
+    const media = p.type === "mobile"
+      ? `<div class="case-phones">${p.screens.map((src) => `<div class="mini-phone"><div><img src="${src}" alt="${L(p.name)} screen"></div></div>`).join("")}</div>`
+      : `<div class="browser" style="transform:none">
+           <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url"><i class="bi bi-lock-fill"></i>${host(p.url)}</span></div>
+           <div class="case-shot" data-lenis-prevent><img src="${p.image}" alt="${L(p.name)} — full page screenshot"></div>
+         </div>`;
+    content.innerHTML = `
+      <header class="case-head">
+        <span class="work-index">${pad(i + 1)} <span>/ ${pad(total)}</span></span>
+        <div class="work-tags">${L(p.tags).map((tag) => `<span>${tag}</span>`).join("")}</div>
+        <h2 class="case-title" id="caseTitle">${L(p.name)}</h2>
+        <p class="case-summary">${L(p.summary)}</p>
+        ${p.url ? `<div class="work-actions"><a class="btn btn-primary" style="background:${p.accent};color:${isDarkAccent(p.accent) ? "#fff" : "#0b0b0f"}" href="${p.url}" target="_blank" rel="noopener"><span>${t("work.visit")}</span><i class="bi bi-arrow-up-right"></i></a></div>` : ""}
+      </header>
+      <div class="case-grid">
+        <div class="case-media">${media}</div>
+        <aside class="case-side">
+          <div><h4>${t("work.features")}</h4><ul class="case-features">${L(p.features).map((f) => `<li><i class="bi bi-check2-circle"></i><span>${f}</span></li>`).join("")}</ul></div>
+          <div><h4>${t("work.stack")}</h4><ul class="work-stack-list">${p.stack.map((s) => `<li>${s}</li>`).join("")}</ul></div>
+          <div><h4>${t("work.role")}</h4><p>${L(p.role)}</p></div>
+        </aside>
+      </div>
+      <div class="case-next">
+        <small>${t("case.next")}</small>
+        <button type="button" data-case-next="${next.id}" style="--c:${next.accent}"><span>${L(next.name)}</span><i class="bi bi-arrow-right"></i></button>
+      </div>`;
+  }
+
+  function openCase(id, x, y) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    fillCase(id);
+    panel.style.setProperty("--x", `${x}px`);
+    panel.style.setProperty("--y", `${y}px`);
+    panel.scrollTop = 0;
+    modal.setAttribute("aria-hidden", "false");
+    // next frame so the clip-path transition runs from the click point
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+    if (window.lenis) window.lenis.stop();
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(() => closeBtn && closeBtn.focus({ preventScroll: true }), 400);
+  }
+
+  function closeCase() {
+    if (!modal || !modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    if (window.lenis) window.lenis.start();
+    document.documentElement.style.overflow = "";
+    currentId = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function swapCase(id) {
+    modal.classList.add("is-swapping");
+    setTimeout(() => {
+      fillCase(id);
+      panel.scrollTo({ top: 0 });
+      requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.remove("is-swapping")));
+    }, 260);
+  }
+
+  document.addEventListener("click", (e) => {
+    const opener = e.target.closest("[data-open]");
+    if (opener) {
+      e.preventDefault();
+      const r = opener.getBoundingClientRect();
+      const x = e.clientX || r.left + r.width / 2;
+      const y = e.clientY || r.top + r.height / 2;
+      openCase(opener.dataset.open, x, y);
+      return;
+    }
+    const nxt = e.target.closest("[data-case-next]");
+    if (nxt) swapCase(nxt.dataset.caseNext);
+  });
+  if (closeBtn) closeBtn.addEventListener("click", closeCase);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCase(); });
+
+  window.Work = { open: openCase, close: closeCase };
+})();

@@ -103,8 +103,8 @@
       chips: chips(l, ["services", "projects", "start"]),
     }),
     about: (l) => ({
-      html: l === "ar" ? "<b>محمد علاء</b> مطور Full Stack (MEAN) و Flutter من قنا، مصر، وطالب في سنة تالتة حاسبات وذكاء اصطناعي. بيبني تطبيقات ويب كاملة بـ Angular و Node.js و Express و MongoDB، وتطبيقات موبايل بـ Flutter و Dart — وعنده +8 مشاريع شغالة لايف."
-        : "<b>Mohamed Alaa</b> is a Full Stack (MEAN) & Flutter developer from Qena, Egypt, and a 3rd-year Computer Science & AI student. He builds complete web apps with Angular, Node.js, Express and MongoDB, and cross-platform mobile apps with Flutter & Dart — 8+ live projects so far.",
+      html: l === "ar" ? "<b>محمد علاء</b> مطور Full Stack (MEAN) و Flutter من قنا، مصر، وطالب في سنة رابعة حاسبات وذكاء اصطناعي. بيبني تطبيقات ويب كاملة بـ Angular و Node.js و Express و MongoDB، وتطبيقات موبايل بـ Flutter و Dart — وعنده +8 مشاريع شغالة لايف."
+        : "<b>Mohamed Alaa</b> is a Full Stack (MEAN) & Flutter developer from Qena, Egypt, and a 4th-year Computer Science & AI student. He builds complete web apps with Angular, Node.js, Express and MongoDB, and cross-platform mobile apps with Flutter & Dart — 8+ live projects so far.",
       chips: chips(l, ["projects", "skills", "start"]),
     }),
     services: (l) => ({
@@ -189,8 +189,8 @@
     },
     education: (l) => ({
       html: l === "ar"
-        ? "بيدرس في سنة تالتة بكالوريوس <b>حاسبات وذكاء اصطناعي</b> في جامعة جنوب الوادي الأهلية (2023–2027)، وخلّص منحة <b>NTI</b> في الـ MEAN Stack بتقدير 92%."
-        : "He's in the 3rd year of a B.Sc. in <b>Computer Science & AI</b> at South Valley National University (2023–2027), and completed the <b>NTI</b> MEAN Stack scholarship with a 92% score.",
+        ? "بيدرس في سنة رابعة بكالوريوس <b>حاسبات وذكاء اصطناعي</b> في جامعة جنوب الوادي الأهلية (2023–2027)، وخلّص منحة <b>NTI</b> في الـ MEAN Stack بتقدير 92%."
+        : "He's in the 4th year of a B.Sc. in <b>Computer Science & AI</b> at South Valley National University (2023–2027), and completed the <b>NTI</b> MEAN Stack scholarship with a 92% score.",
       chips: chips(l, ["projects", "skills"]),
     }),
     journey: (l) => ({

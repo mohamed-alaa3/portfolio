@@ -65,6 +65,7 @@ portfolio/
 ## Libraries (CDN)
 
 GSAP 3 + ScrollTrigger, Lenis, EmailJS, Bootstrap Icons, Devicon icons, Google Fonts (Bricolage Grotesque, Instrument Serif, Manrope, JetBrains Mono, Alexandria, IBM Plex Sans Arabic).
+Lenis (smooth scrolling) is the exception: it lives in `js/vendor/lenis.min.js`, wrapped in a function, because the CDN build declares one-letter globals (`t`, `i`, …) that clash with the `t()` translation helper in `js/i18n.js`.
 If the animation libraries fail to load, the site falls back to a static, fully readable version.
 
 ## Deploy

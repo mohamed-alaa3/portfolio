@@ -32,7 +32,7 @@ const I18N = {
 
     "about.eyebrow": "01 — About me",
     "about.title": "Code, design & a little <em>obsession</em> with details.",
-    "about.lead": "I'm Mohamed Alaa — a 3rd-year Computer Science & AI student who builds real products. I design and ship complete web apps with Angular, Node.js, Express and MongoDB, and I build cross-platform mobile apps with Flutter & Dart.",
+    "about.lead": "I'm Mohamed Alaa — a 4th-year Computer Science & AI student who builds real products. I design and ship complete web apps with Angular, Node.js, Express and MongoDB, and I build cross-platform mobile apps with Flutter & Dart.",
     "about.text": "I care about the full journey: clean APIs, solid data models, smooth animations and interfaces that feel great in both Arabic and English. Every project in this portfolio is live and built by me — and I'm always learning the next thing.",
     "about.fact1k": "Based in", "about.fact1v": "Qena, Egypt",
     "about.fact2k": "Studying", "about.fact2v": "CS & AI — South Valley National University",
@@ -68,7 +68,7 @@ const I18N = {
 
     "journey.eyebrow": "05 — Journey",
     "journey.title": "How I got <em>here</em>.",
-    "j1.date": "2023 — 2027", "j1.t": "B.Sc. Computer Science & Artificial Intelligence", "j1.p": "Faculty of Computer Science & AI, South Valley National University — currently in my third year.",
+    "j1.date": "2023 — 2027", "j1.t": "B.Sc. Computer Science & Artificial Intelligence", "j1.p": "Faculty of Computer Science & AI, South Valley National University — currently in my fourth year.",
     "j2.date": "2024 — 2025", "j2.t": "First full-stack products", "j2.p": "Built “Dar”, a real-estate web app (listings, smart filters, booking, admin dashboard), and “Biskra”, a clothing e-commerce app.",
     "j3.date": "Jun — Aug 2025", "j3.t": "NTI Scholarship — MEAN Stack Web Development", "j3.p": "Digital Egypt Youth program (MCIT × NTI): 180 technical hours + 30 freelancing hours, graduated with a 92% score.",
     "j3.btn": "View certificate",
@@ -134,7 +134,7 @@ const I18N = {
 
     "about.eyebrow": "01 — عني",
     "about.title": "كود، تصميم، و<em>هوس</em> بالتفاصيل.",
-    "about.lead": "أنا محمد علاء — طالب في سنة تالتة علوم حاسب وذكاء اصطناعي وبعمل منتجات حقيقية. بصمم وبنشر تطبيقات ويب كاملة بـ Angular و Node.js و Express و MongoDB، وبعمل تطبيقات موبايل بـ Flutter و Dart.",
+    "about.lead": "أنا محمد علاء — طالب في سنة رابعة علوم حاسب وذكاء اصطناعي وبعمل منتجات حقيقية. بصمم وبنشر تطبيقات ويب كاملة بـ Angular و Node.js و Express و MongoDB، وبعمل تطبيقات موبايل بـ Flutter و Dart.",
     "about.text": "بهتم بالرحلة كلها: APIs نضيفة، قواعد بيانات متظبطة، أنيميشن ناعم، وواجهات مريحة بالعربي والإنجليزي. كل مشروع هنا شغال أونلاين ومعمول بإيدي — ودايمًا بتعلم الحاجة الجاية.",
     "about.fact1k": "المكان", "about.fact1v": "قنا، مصر",
     "about.fact2k": "الدراسة", "about.fact2v": "علوم حاسب وذكاء اصطناعي — جامعة جنوب الوادي الأهلية",
@@ -170,7 +170,7 @@ const I18N = {
 
     "journey.eyebrow": "05 — رحلتي",
     "journey.title": "إزاي وصلت <em>هنا</em>.",
-    "j1.date": "2023 — 2027", "j1.t": "بكالوريوس علوم الحاسب والذكاء الاصطناعي", "j1.p": "كلية علوم الحاسب والذكاء الاصطناعي، جامعة جنوب الوادي الأهلية — حاليًا في سنة تالتة.",
+    "j1.date": "2023 — 2027", "j1.t": "بكالوريوس علوم الحاسب والذكاء الاصطناعي", "j1.p": "كلية علوم الحاسب والذكاء الاصطناعي، جامعة جنوب الوادي الأهلية — حاليًا في سنة رابعة.",
     "j2.date": "2024 — 2025", "j2.t": "أول منتجات Full Stack", "j2.p": "عملت “Dar” تطبيق عقارات (عرض وحدات، فلاتر ذكية، حجز، لوحة تحكم) و“Biskra” متجر هدوم أونلاين.",
     "j3.date": "يونيو — أغسطس 2025", "j3.t": "منحة NTI — تطوير الويب بـ MEAN Stack", "j3.p": "مبادرة شباب مصر الرقمية (وزارة الاتصالات × NTI): 180 ساعة تقنية + 30 ساعة فري لانس، واتخرجت بتقدير 92%.",
     "j3.btn": "شوف الشهادة",

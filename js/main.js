@@ -64,10 +64,20 @@
     lenis.stop();
   }
 
-  function scrollToTarget(target, immediate) {
+  function scrollToTarget(target, immediate, retries = 2) {
     const el = typeof target === "string" ? (target === "#" || target === "#home" ? 0 : $(target)) : target;
     if (el === null || el === undefined) return;
-    if (lenis) lenis.scrollTo(el, { offset: 0, duration: immediate ? 0 : 1.5, immediate: !!immediate });
+    if (lenis) {
+      lenis.scrollTo(el, {
+        offset: 0, duration: immediate ? 0 : (retries < 2 ? 0.7 : 1.5), immediate: !!immediate,
+        // content that loads on the way (GitHub repos, lazy images) can push the target down — correct course
+        onComplete: () => {
+          if (!retries || el === 0) return;
+          const off = Math.abs(el.getBoundingClientRect().top);
+          if (off > 4 && lenis.scroll < lenis.limit - 2) scrollToTarget(el, false, retries - 1);
+        },
+      });
+    }
     else if (el === 0) window.scrollTo({ top: 0, behavior: immediate || reduce ? "auto" : "smooth" });
     else el.scrollIntoView({ behavior: immediate || reduce ? "auto" : "smooth" });
   }

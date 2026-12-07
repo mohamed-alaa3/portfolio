@@ -50,7 +50,7 @@ const PROJECTS = [
     name: { en: "Supplena — Supplements Store", ar: "Supplena — متجر مكملات" },
     type: "web",
     accent: "#a3e635",
-    url: "https://supplements-store-souq-team.vercel.app/",
+    url: "https://supplements-store-teal.vercel.app/",
     image: "assets/projects/supplements-full.jpg",
     cover: "assets/projects/supplements-cover.jpg",
     tags: { en: ["E-commerce", "Team project", "Multi-vendor"], ar: ["تجارة إلكترونية", "مشروع تيم", "متعدد البائعين"] },
